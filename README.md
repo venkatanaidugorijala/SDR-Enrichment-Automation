@@ -52,6 +52,7 @@ Some fields may return "Unknown" when source data is incomplete. Future enhancem
 2. Configure credentials (Sheets, OpenAI, Gmail)
 3. Update webhook URLs
 4. Run test payloads
+<img width="1752" height="504" alt="image" src="https://github.com/user-attachments/assets/972e07b3-a561-46e9-96d6-372061fff979" />
 
 ## Author
 
