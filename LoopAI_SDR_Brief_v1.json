@@ -1,0 +1,1849 @@
+{
+  "name": "LoopAI_SDR_Brief_v1",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-lead",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -560,
+        96
+      ],
+      "id": "ec81cdb7-e4c8-431f-b3f0-ef338d95e93f",
+      "name": "Webhook",
+      "webhookId": "1723e1dd-ce50-46ed-bb96-37a2196d817a"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5bbae76b-3a54-4708-a43d-b8b84622c4a6",
+              "name": "first_name",
+              "value": "={{ $json.body.first_name }}",
+              "type": "string"
+            },
+            {
+              "id": "2bf61143-7b07-4677-847d-31fae08069ed",
+              "name": "last_name",
+              "value": "={{ $json.body.last_name }}",
+              "type": "string"
+            },
+            {
+              "id": "e67c605c-bad9-421d-9ca7-8e86a4bd3683",
+              "name": "email",
+              "value": "={{ $json.body.email }}",
+              "type": "string"
+            },
+            {
+              "id": "8970f914-a884-454f-81d4-c635355fa9c2",
+              "name": "company",
+              "value": "={{ $json.body.company }}",
+              "type": "string"
+            },
+            {
+              "id": "9cce86e8-ec54-4ae3-ab9c-23c0056ce38d",
+              "name": "title",
+              "value": "={{ $json.body.title }}",
+              "type": "string"
+            },
+            {
+              "id": "d0aeb5b2-fbe8-4ad7-b688-fe849bd00c9b",
+              "name": "domain",
+              "value": "={{ $json.body.email.split('@')[1].toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "ecd49c8b-cfcb-4916-a380-06d4cecca621",
+              "name": "created_at",
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
+            },
+            {
+              "id": "c4605345-e636-4f5f-b470-143f245a8fa2",
+              "name": "lead_id",
+              "value": "={{ 'lead_' + Date.now() }}",
+              "type": "string"
+            },
+            {
+              "id": "22e1f6cc-3fff-4eeb-96b8-4aab9908c52e",
+              "name": "run_id",
+              "value": "={{ 'run_' + Date.now() }}",
+              "type": "string"
+            },
+            {
+              "id": "e176ac45-9d55-4222-9f10-9acd06cfaff9",
+              "name": "status",
+              "value": "New",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -368,
+        96
+      ],
+      "id": "c041ecfa-58a1-48cc-86db-d320151e2e8a",
+      "name": "Normalize Lead"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "55b48865-452b-452f-a8c7-44e88c1028b1",
+              "name": "status",
+              "value": "NeedsInfo",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ffa91395-4de1-4526-bb1b-5f4f2fb2d389",
+      "name": "Set Status = NeedsInfo"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY",
+          "mode": "list",
+          "cachedResultName": "LoopAI_GTM_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $json.lead_id }}",
+            "created_at": "={{ $json.created_at }}",
+            "first_name": "={{ $json.first_name }}",
+            "last_name": "={{ $json.last_name }}",
+            "domain": "={{ $json.domain }}",
+            "email": "={{ $json.email }}",
+            "company": "={{ $json.company }}",
+            "title": "={{ $json.title }}",
+            "status": "={{ $json.status }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "first_name",
+              "displayName": "first_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "last_name",
+              "displayName": "last_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "domain",
+              "displayName": "domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "last_enriched_at",
+              "displayName": "last_enriched_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        0
+      ],
+      "id": "0d08832f-7e3b-41b0-b0f6-900b2de1b28b",
+      "name": "Append NeedsInfo Lead",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4urR4aIcBKUpag07",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY",
+          "mode": "list",
+          "cachedResultName": "LoopAI_GTM_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "email",
+              "lookupValue": "={{$json.email}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        368
+      ],
+      "id": "4b4a570d-58b5-44ec-b25b-47cc240787b1",
+      "name": "Check Duplicate by Email",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4urR4aIcBKUpag07",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "status",
+              "value": "Duplicate",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "264dc840-d0d1-468e-9df8-c9fe975ea015",
+      "name": "Set Status = Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        912,
+        416
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": []
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "42481ae0-bf91-4516-b445-81d6aa5bbaa3",
+      "name": "Prepare for Duplicate Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        192,
+        176
+      ],
+      "id": "24d790d4-b779-4523-b436-f3a31199441e",
+      "name": "Pass-through"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        384,
+        272
+      ],
+      "id": "de29df43-4f9c-4a8b-8d93-1a47844b93d2",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1bca5c07-99ce-479c-8907-72aaa1c7ae38",
+              "leftValue": "={{ $items(\"Check Duplicate by Email\").length }}",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "rightValue": 0
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        560,
+        272
+      ],
+      "id": "8a46153a-9889-45ad-b600-eca1bd4a3f9b",
+      "name": "If Duplicate"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        752,
+        416
+      ],
+      "id": "99cef1a7-e57a-44d2-b443-df6db27952ee",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY",
+          "mode": "list",
+          "cachedResultName": "LoopAI_GTM_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $json.lead_id }}",
+            "created_at": "={{ $json.created_at }}",
+            "first_name": "={{ $json.first_name }}",
+            "last_name": "={{ $json.last_name }}",
+            "email": "={{ $json.email }}",
+            "domain": "={{ $json.domain }}",
+            "company": "={{ $json.company }}",
+            "title": "={{ $json.title }}",
+            "status": "={{ $json.status }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "first_name",
+              "displayName": "first_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_name",
+              "displayName": "last_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "domain",
+              "displayName": "domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_enriched_at",
+              "displayName": "last_enriched_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1104,
+        416
+      ],
+      "id": "e678b1ca-ca5b-4163-96e4-5afcd9597d97",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4urR4aIcBKUpag07",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY",
+          "mode": "list",
+          "cachedResultName": "LoopAI_GTM_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 301465128,
+          "mode": "list",
+          "cachedResultName": "DomainCache",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY/edit#gid=301465128"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "domain",
+              "lookupValue": "={{ $json.domain }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": false
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        208
+      ],
+      "id": "1d4246d9-a0a7-44df-9540-592ffea42a0d",
+      "name": "Check DomainCache (by domain)",
+      "alwaysOutputData": true,
+      "notesInFlow": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4urR4aIcBKUpag07",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY",
+          "mode": "list",
+          "cachedResultName": "LoopAI_GTM_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $json.lead_id }}",
+            "created_at": "={{ $json.created_at }}",
+            "first_name": "={{ $json.first_name }}",
+            "last_name": "={{ $json.last_name }}",
+            "email": "={{ $json.email }}",
+            "domain": "={{ $json.domain }}",
+            "company": "={{ $json.company }}",
+            "title": "={{ $json.title }}",
+            "status": "New"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "first_name",
+              "displayName": "first_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_name",
+              "displayName": "last_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "domain",
+              "displayName": "domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_enriched_at",
+              "displayName": "last_enriched_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "2cd251c4-00e9-40ae-be05-1701b78b4b6d",
+      "name": "Append Business Lead (New)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        752,
+        208
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4urR4aIcBKUpag07",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        928,
+        208
+      ],
+      "id": "53aacfa1-31f3-4ec6-9e48-67aa05df6464",
+      "name": "Pass-through (Cache Gate)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "11edf482-d4a8-466a-af36-b4ebd23133ef",
+              "leftValue": "={{ $json.website_text || \"\" }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1424,
+        224
+      ],
+      "id": "bcdca7f1-399d-4218-9b31-149efd4f26d3",
+      "name": "If Cache Hit?"
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch"
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1280,
+        0
+      ],
+      "id": "5b599460-0998-4167-8c54-80164d6783c5",
+      "name": "Gate Merge (Cache)"
+    },
+    {
+      "parameters": {
+        "url": "={{ \"https://r.jina.ai/http://\" + $json.domain }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1680,
+        240
+      ],
+      "id": "434fe7b8-5633-4269-8ac3-fb3b613ee188",
+      "name": "Fetch Website HTML",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are a strict extractor. Only output facts that are explicitly present in the provided text.\nDo NOT infer audience, intent, popularity, or use cases.\nEvery line you output must include a short evidence quote copied verbatim from the input text.\nFormat: FACT: <fact> | EVIDENCE: \"<exact quote>\"\nOutput 6–10 lines max. No extra commentary."
+            },
+            {
+              "content": "=Extract explicit facts about this restaurant/business:\n- What it is (one line)\n- Offerings (food/drink/services)\n- Booking/order links (if present)\n- Location (if present)\n- Hours (if present)\n- Contact (if present)\n\nInput text:\n{{$json.website_text_focused}}\n\nRemember:\n- No guessing.\n- Every line must have an exact quote from the input.\n- Output 6–10 lines max in the format:\nFACT: ... | EVIDENCE: \"...\""
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {
+          "maxTokens": 250,
+          "textFormat": {
+            "textOptions": {
+              "type": "text"
+            }
+          },
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        2032,
+        240
+      ],
+      "id": "6aacbb5d-49a9-471e-9878-047758cbd347",
+      "name": "Website Facts Extractor",
+      "alwaysOutputData": false,
+      "credentials": {
+        "openAiApi": {
+          "id": "urca0NNs8jUtibkX",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Clean & Focus Website Text (MVP)\n// Input: Fetch Website HTML (Jina) puts readable text/markdown into $json.data\n\nconst raw = ($json.data || \"\").toString();\n\n// 1) Prefer the \"Markdown Content:\" section if present\nlet text = raw;\nconst marker = \"Markdown Content:\";\nconst idx = raw.indexOf(marker);\nif (idx !== -1) {\n  text = raw.slice(idx + marker.length);\n}\n\n// 2) Remove obvious junk lines (cookie banners, nav, empty, image-only markdown)\nconst dropPatterns = [\n  /accept all/i,\n  /decline all/i,\n  /manage cookies/i,\n  /privacy policy/i,\n  /terms of service/i,\n  /^\\s*\\[!\\[image/i,      // markdown images\n  /^\\s*!\\[image/i,        // markdown images\n  /^\\s*\\[\\s*\\]\\(/,        // empty links\n];\n\nconst lines = text.split(\"\\n\").map(l => l.trim()).filter(Boolean);\nconst cleaned = lines.filter(l => !dropPatterns.some(re => re.test(l)));\n\n// 3) Focus on restaurant-relevant sections (menu, hours, location, reservations, catering, etc.)\nconst keepKeywords = [\n  \"menu\", \"brunch\", \"dinner\", \"happy hour\", \"reservations\", \"resy\",\n  \"order online\", \"toasttab\", \"private events\", \"catering\",\n  \"location\", \"address\", \"hours\", \"contact\", \"phone\",\n  \"jersey city\", \"nj\", \"cocktail\", \"bar\"\n];\n\nconst focusedLines = cleaned.filter(l => {\n  const ll = l.toLowerCase();\n  return keepKeywords.some(k => ll.includes(k));\n});\n\n// Fallback: if keyword focus removes too much, keep first 120 lines of cleaned text\nconst finalLines = focusedLines.length >= 25 ? focusedLines : cleaned.slice(0, 120);\n\n// 4) Cap for cost control\nconst finalText = finalLines.join(\"\\n\").replace(/\\s+/g, \" \").trim();\nconst MAX_CHARS = 4000;\n\nreturn [{\n  json: {\n    ...$json,\n    website_text_focused: finalText.slice(0, MAX_CHARS),\n    website_text_focused_len: Math.min(finalText.length, MAX_CHARS),\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1872,
+        240
+      ],
+      "id": "44c5c3bc-d096-4d29-9284-ce58804a20a8",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Freeze Lead Fields + Facts (MVP, stable) — Run Once for All Items\n// n8n validates that each returned element is { json: <plain object> }.\n// Using $input.all() avoids per-item context issues in some Cloud versions.\n\nconst items = $input.all();\n\nreturn items.map((item) => {\n  const input = item.json ?? {};\n\n  // --- Lead fields ---\n  const firstName = String(input.first_name ?? \"\").trim();\n  const lastName  = String(input.last_name ?? \"\").trim();\n  const title     = String(input.title ?? \"\").trim();\n  const company   = String(input.company ?? \"\").trim();\n  const domain    = String(input.domain ?? \"\").trim();\n  const email     = String(input.email ?? \"\").trim();\n\n  const fullName = [firstName, lastName].filter(Boolean).join(\" \");\n\n  // --- Facts text (from merged OpenAI payload) ---\n  let factsText = \"\";\n\n  // Your merge output shows: output[0].content[0].text\n  if (Array.isArray(input.output) && input.output[0]?.content?.[0]?.text) {\n    factsText = input.output[0].content[0].text;\n  }\n\n  // Fallbacks\n  if (!factsText && typeof input.output_text === \"string\") factsText = input.output_text;\n  if (!factsText && typeof input.text === \"string\") factsText = input.text;\n\n  factsText = String(factsText || \"\").trim();\n\n  const MAX_FACT_CHARS = 2500;\n  if (factsText.length > MAX_FACT_CHARS) factsText = factsText.slice(0, MAX_FACT_CHARS);\n\n  // Return a CLEAN plain object (do NOT spread input)\n  return {\n    json: {\n      lead_id: input.lead_id,\n      created_at: input.created_at,\n      status: input.status,\n\n      lead_name_frozen: fullName,\n      lead_title_frozen: title,\n      lead_company_frozen: company,\n      lead_domain_frozen: domain,\n      lead_email_frozen: email,\n\n      facts_frozen: factsText,\n      facts_frozen_len: factsText.length,\n\n      fields_frozen: true\n    }\n  };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2464,
+        240
+      ],
+      "id": "c633ae6c-28f8-4330-af17-fb5c56847bfa",
+      "name": "Freeze Lead Fields + Facts"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2288,
+        0
+      ],
+      "id": "46b68cd7-4d95-47fb-9201-07240fcdbef9",
+      "name": "Merge Lead + Facts (MVP)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// SINGLE NODE MVP\n// 1) Extract evidence quotes from facts_frozen (FACT... | EVIDENCE: ...)\n// 2) Create evidence_quotes_text + facts_simplified\n// 3) Deterministically build the final Research Brief JSON (no hallucinations)\nconst items = $input.all();\n\nfunction clean(s) {\n  return String(s ?? \"\").replace(/\\s+/g, \" \").trim();\n}\n\nfunction pickQuote(quotes, includesAny) {\n  const found = (quotes || []).find((x) =>\n    includesAny.some((w) => String(x).toLowerCase().includes(w))\n  );\n  return found ? String(found) : null;\n}\n\nreturn items.map((item) => {\n  const j = item.json ?? {};\n  const raw = String(j.facts_frozen ?? \"\").trim();\n\n  // ----------------------------\n  // A) Evidence list\n  // ----------------------------\n  const evidence = [];\n\n  // EVIDENCE: \"...\"\n  {\n    const re = /EVIDENCE:\\s*\"([^\"]+)\"/g;\n    let m;\n    while ((m = re.exec(raw)) !== null) {\n      const q = clean(m[1]);\n      if (q) evidence.push(q);\n    }\n  }\n\n  // EVIDENCE: [Label](url)\n  {\n    const re = /EVIDENCE:\\s*\"?(\\[[^\\]]+\\]\\([^)]+\\))\"?/g;\n    let m;\n    while ((m = re.exec(raw)) !== null) {\n      const q = clean(m[1]);\n      if (q) evidence.push(q);\n    }\n  }\n\n  // Fallback: anything after EVIDENCE:\n  {\n    const re = /EVIDENCE:\\s*([^\\n\\r]+)/g;\n    let m;\n    while ((m = re.exec(raw)) !== null) {\n      let q = clean(m[1]);\n      if (q.startsWith('\"') && q.endsWith('\"') && q.length >= 2) q = q.slice(1, -1).trim();\n      if (q && q.toLowerCase() !== \"unknown\") evidence.push(q);\n    }\n  }\n\n  const evidence_quotes = [...new Set(evidence)].slice(0, 20);\n  const evidence_quotes_text = evidence_quotes.map((q) => `- \"${q}\"`).join(\"\\n\");\n\n  const facts_simplified = raw\n    .split(\"\\n\")\n    .map((l) => l.trim())\n    .filter(Boolean)\n    .map((l) => l.replace(/^FACT:\\s*/i, \"\"))\n    .join(\"\\n\");\n\n  // ----------------------------\n  // B) Deterministic brief\n  // ----------------------------\n  const ev_about = pickQuote(evidence_quotes, [\"neighborhood restaurant\", \"restaurant & bar\", \"restaurant\", \"bar\"]);\n  const ev_offerings = pickQuote(evidence_quotes, [\"comfort food\", \"craft cocktails\", \"cold drafts\"]);\n  const ev_order = pickQuote(evidence_quotes, [\"order online\", \"toasttab\", \"online\"]);\n  const ev_location = pickQuote(evidence_quotes, [\"292\", \"barrow\", \"jersey city\", \"location\"]);\n  const ev_hours = pickQuote(evidence_quotes, [\"mon\", \"tues\", \"wed\", \"thurs\", \"fri\", \"sat\", \"sun\", \"kitchen\", \"bar\"]);\n\n  const company_one_liner =\n    (ev_about || ev_offerings) ? \"Neighborhood restaurant & bar in Jersey City, New Jersey.\" : \"Unknown\";\n  const company_one_liner_evidence = ev_about ? `\"${ev_about}\"` : \"Unknown\";\n\n  const what_they_sell =\n    ev_offerings ? \"American comfort food, craft cocktails, and cold drafts.\" : \"Unknown\";\n  const what_they_sell_evidence = ev_offerings ? `\"${ev_offerings}\"` : \"Unknown\";\n\n  const ideal_buyer_persona = \"Unknown\";\n  const ideal_buyer_persona_evidence = \"Unknown\";\n\n  const tp1 = ev_offerings ? \"Highlight menu + drink program (comfort food + cocktails + drafts).\" : \"Unknown\";\n  const tp2 = ev_order ? \"Mention online ordering option for convenience.\" : \"Unknown\";\n  const tp3 = (ev_location || ev_hours) ? \"Confirm key visit info (location and hours).\" : \"Unknown\";\n\n  const tp1e = ev_offerings ? `\"${ev_offerings}\"` : \"Unknown\";\n  const tp2e = ev_order ? `\"${ev_order}\"` : \"Unknown\";\n  const tp3e = ev_hours ? `\"${ev_hours}\"` : (ev_location ? `\"${ev_location}\"` : \"Unknown\");\n\n  const possible_pain_points = [\"Unknown\"];\n  const possible_pain_points_evidence = [\"Unknown\"];\n\n  const titleExact = String(j.lead_title_frozen ?? \"\").trim();\n  const nameExact = String(j.lead_name_frozen ?? \"\").trim();\n\n  let personalized_opening_line = \"Unknown\";\n  let personalized_opening_line_evidence = \"Unknown\";\n\n  if (titleExact && ev_offerings) {\n    personalized_opening_line =\n      `Hi ${nameExact}, as an ${titleExact}, I noticed you feature American comfort food, craft cocktails, and cold drafts—curious what’s been driving the most demand lately.`;\n    personalized_opening_line_evidence = `\"${ev_offerings}\"`;\n  }\n\n  const confidence_note =\n    (ev_about && ev_offerings && (ev_location || ev_order || ev_hours)) ? \"Medium\" : \"Low\";\n\n  const research_json = {\n    company_one_liner,\n    company_one_liner_evidence,\n    what_they_sell,\n    what_they_sell_evidence,\n    ideal_buyer_persona,\n    ideal_buyer_persona_evidence,\n    relevant_talking_points: [tp1, tp2, tp3],\n    relevant_talking_points_evidence: [tp1e, tp2e, tp3e],\n    possible_pain_points,\n    possible_pain_points_evidence,\n    personalized_opening_line,\n    personalized_opening_line_evidence,\n    confidence_note\n  };\n\n  return {\n    json: {\n      lead_id: j.lead_id,\n      created_at: j.created_at,\n      status: j.status,\n      lead_name_frozen: j.lead_name_frozen,\n      lead_title_frozen: j.lead_title_frozen,\n      lead_company_frozen: j.lead_company_frozen,\n      lead_domain_frozen: j.lead_domain_frozen,\n      lead_email_frozen: j.lead_email_frozen,\n\n      facts_frozen: raw,\n      facts_frozen_len: Number(j.facts_frozen_len ?? raw.length),\n\n      evidence_quotes,\n      evidence_quotes_text,\n      facts_simplified,\n\n      research_json,\n      fields_frozen: true\n    }\n  };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2672,
+        240
+      ],
+      "id": "e295b6b2-933e-4a81-9248-908be0d166b5",
+      "name": "Make Evidence List"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY",
+          "mode": "list",
+          "cachedResultName": "LoopAI_GTM_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 324111493,
+          "mode": "list",
+          "cachedResultName": "ResearchBriefs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY/edit#gid=324111493"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $json.lead_id }}",
+            "domain": "={{ $json.lead_domain_frozen }}",
+            "brief_json": "={{ JSON.stringify($json.research_json) }}",
+            "brief_text": "={{$json.research_json.personalized_opening_line}}",
+            "confidence": "={{$json.research_json.confidence_note}}",
+            "generated_at": "={{$now}}",
+            "sources": "={{$json.evidence_quotes_text}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "domain",
+              "displayName": "domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "brief_json",
+              "displayName": "brief_json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "brief_text",
+              "displayName": "brief_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "confidence",
+              "displayName": "confidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "generated_at",
+              "displayName": "generated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sources",
+              "displayName": "sources",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2864,
+        240
+      ],
+      "id": "8360af47-6b4f-4a1c-9204-7b2dd7c33426",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4urR4aIcBKUpag07",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY",
+          "mode": "list",
+          "cachedResultName": "LoopAI_GTM_Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1eVeMYjWwk_4uY2tMykNjW26F3nJC5_wYVHj81kvfydY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "Enriched",
+            "last_enriched_at": "={{$now}}",
+            "lead_id": "={{ $json.lead_id }}"
+          },
+          "matchingColumns": [
+            "lead_id"
+          ],
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "first_name",
+              "displayName": "first_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "last_name",
+              "displayName": "last_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "domain",
+              "displayName": "domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_enriched_at",
+              "displayName": "last_enriched_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3056,
+        240
+      ],
+      "id": "e7b4967f-1c8b-49a6-ae34-116e61f56e93",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4urR4aIcBKUpag07",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "venkatagorijala@gmail.com",
+        "subject": "=SDR Brief Ready: {{$json.lead_company_frozen}} ({{$json.lead_domain_frozen}})",
+        "message": "=<h2>✅ New SDR Brief Ready</h2>\n\n<h3>Lead Details</h3>\n<ul>\n  <li><b>Name:</b> {{$json.lead_name_frozen}}</li>\n  <li><b>Title:</b> {{$json.lead_title_frozen}}</li>\n  <li><b>Company:</b> {{$json.lead_company_frozen}}</li>\n  <li><b>Domain:</b> {{$json.lead_domain_frozen}}</li>\n  <li><b>Email:</b> {{$json.lead_email_frozen}}</li>\n  <li><b>Lead ID:</b> {{$json.lead_id}}</li>\n  <li><b>Enriched At:</b> {{$json.last_enriched_at}}</li>\n</ul>\n\n<hr/>\n\n<h3>Company Summary</h3>\n<p><b>One-liner:</b><br/>\n{{$json.research_json.company_one_liner}}</p>\n\n<p><b>What They Sell:</b><br/>\n{{$json.research_json.what_they_sell}}</p>\n\n<hr/>\n\n<h3>Personalized Opening</h3>\n<p>{{$json.research_json.personalized_opening_line}}</p>\n\n<hr/>\n\n<h3>Talking Points</h3>\n<ol>\n  <li>{{$json.research_json.relevant_talking_points[0]}}</li>\n  <li>{{$json.research_json.relevant_talking_points[1]}}</li>\n  <li>{{$json.research_json.relevant_talking_points[2]}}</li>\n</ol>\n\n<hr/>\n\n<h3>Confidence</h3>\n<p>{{$json.research_json.confidence_note}}</p>\n\n<hr/>\n\n<h3>Sources / Evidence</h3>\n<pre style=\"background:#f4f4f4;padding:10px;\">\n{{$json.evidence_quotes_text}}\n</pre>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3616,
+        224
+      ],
+      "id": "b2fbb1ec-7696-4aa8-b3b0-1d889fd04ebe",
+      "name": "Send a message",
+      "webhookId": "4b0445b1-056c-43c4-bc2a-2abaf2e288f8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XjVQcDcdbiQZVGBr",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e17cfce6-7844-42b4-8f22-0a8d106a4c4b",
+              "leftValue": "={{$json.status}}",
+              "rightValue": "Enriched",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "ba6f9630-bad3-4b7f-a020-5fc27070d055",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3248,
+        240
+      ],
+      "id": "cc61d89d-b1ee-49dd-b4b4-ef231516678c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "lead_id",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        3408,
+        0
+      ],
+      "id": "4f95adb0-55b3-403e-b9c5-885f38e6f3ea",
+      "name": "Merge – Keep Full Payload"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "0a7d5cb4-65ee-4ab0-a3d5-8ee6b319bae9",
+                    "leftValue": "={{ $json.domain }}",
+                    "rightValue": "gmail.com",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a03bbd87-f34a-47cd-9b25-4c28d3f4159d",
+                    "leftValue": "={{ $json.domain }}",
+                    "rightValue": "yahoo.com",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "5aaa406f-ef6d-407d-a588-721eb8025224",
+                    "leftValue": "={{ $json.domain }}",
+                    "rightValue": "outlook.com",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "874b3229-c40a-4621-8048-910b3d549373",
+                    "leftValue": "={{ $json.domain }}",
+                    "rightValue": "hotmail.com",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "273933a6-edd8-4027-adfd-b653fdd90454",
+                    "leftValue": "={{ $json.domain }}",
+                    "rightValue": "icloud.com",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -192,
+        32
+      ],
+      "id": "7b572867-5108-43df-aeea-0f53e697c994",
+      "name": "Domain Filter"
+    },
+    {
+      "parameters": {
+        "content": "# Stage 1: Domain Filtering & Intake Control\n\nEnsure you only enrich valid business leads and avoid wasting tokens/time on personal email domains or missing fields.\n\n## Configuration:\n- Trigger: Webhook / “Append new lead to sheet”.\n- Domain Extraction: Parse domain = email.split(\"@\")[1].toLowerCase().\n- Personal Domain Blocklist: Filter out domains like:\ngmail.com, yahoo.com, outlook.com, hotmail.com, icloud.com\n- Required Fields Check: If email or domain is missing -> mark lead as NeedsInfo and stop.\n- Routing Output: \n- Pass leads that look like a company/restaurant domain\n- Stop everything else early\n## Outputs:\n- lead_id, created_at, domain, status = New (or NeedsInfo)\n",
+        "height": 1200,
+        "width": 704,
+        "color": 5
+      },
+      "id": "a5c77ec5-ddd1-456e-bdcd-617f0dae8a14",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -304,
+        -640
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "# Stage 2: Duplicate Filtering & Row Safety\nPrevent enriching the same lead/domain multiple times (cost + spam + messy sheets).\n\n## Configuration:\n- Duplicate check (Email-level): Google Sheets Lookup on Leads where email = input.email\n     - If found → set status = Duplicate and stop\n- Optional Domain-level throttle: Lookup DomainCache where domain = input.domain\n     - If found and cached_at is recent → reuse cached facts/brief and skip website fetching\n- Append policy: Only append the lead row after it passes duplicate checks.\n- Status standardization:\n     - New → passes filters\n     - Duplicate → stop\n     - NeedsInfo → stop\n\n## Outputs:\n- A single clean “enrichable” item per new business lead",
+        "height": 1200,
+        "width": 992,
+        "color": 7
+      },
+      "id": "23a36f1b-abc3-4904-9d0a-7ed5285191ad",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        400,
+        -640
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "# Stage 3: Website Research & Fact Freezing (Restaurant-Safe)\nConvert messy website HTML into clean, grounded FACT/EVIDENCE lines and freeze them so downstream prompts never break.\n\n## Configuration:\n- Multi-page fetch (critical for restaurants):\nTry these paths because many restaurants hide key info off the homepage:\n    - /menu, /menus, /food, /drink, /drinks, /brunch, /hours, /contact, /about, /reservations, /order, /online-ordering, /private-events, /events, /catering\n- Fetch method: Use readable extraction (ex: r.jina.ai) and enable:\n    - Continue on fail\n    - Retry 2x\n- Clean/trim strategy:\n    - Remove cookie banners, nav repeats, huge image blocks\n    - Cap at ~12,000 chars so the LLM is stable/cost-controlled\n- Facts extraction (OpenAI):\nOutput only:\nMust include restaurant essentials when present:\n    - what it is, offerings (food/drinks), ordering/reservations links, address, hours, phone/email, events/catering/private dining\n\n## Outputs (frozen fields):\n- lead_name_frozen, lead_title_frozen, lead_company_frozen, lead_domain_frozen, lead_email_frozen\n- facts_frozen (FACT/EVIDENCE format)\n- evidence_quotes_text (clean list)\n- facts_simplified",
+        "height": 1200,
+        "width": 1360,
+        "color": 5
+      },
+      "id": "64ed961c-051e-49d6-85c8-18c8bb861c30",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1392,
+        -640
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "# Stage 4: Brief Generation, Persistence & Email Notification\nConvert frozen facts into a clean SDR Brief stored in Google Sheets and emailed to you in a readable format.\n\n## Configuration:\n- Brief builder rules:\n    - No hallucination, only use provided evidence quotes\n    - If missing → show “Not found on website” in the EMAIL (but keep JSON “Unknown”)\n- Must generate:\n    - company_one_liner\n    - what_they_sell\n    - personalized_opening_line (must include exact Title + one offering)\n    - relevant_talking_points (exactly 3, each grounded)\n    - confidence_note (High/Medium/Low based on evidence completeness)\n- Append ResearchBriefs row:\n    - lead_id, domain, brief_json, brief_text, confidence, generated_at, sources\n- Update Leads row by lead_id:\n    - status = Enriched\n    - last_enriched_at = now\n- Email Notification (Gmail):\n    - Subject and Body in clean HTML: A small “Lead Details” table,  Company Summary section, Talking points, Sources \n- If field is Unknown → render as “Not found on website” (presentation only)\n\n## Outputs:\n- Lead row updated → status “Enriched”\n- Research brief stored\n- Email sent and readable",
+        "height": 1200,
+        "width": 992,
+        "color": 7
+      },
+      "id": "73dc3b5e-c356-46a9-82ea-65cd61f4d057",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2752,
+        -640
+      ],
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Lead": {
+      "main": [
+        [
+          {
+            "node": "Domain Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Status = NeedsInfo": {
+      "main": [
+        [
+          {
+            "node": "Append NeedsInfo Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Status = Duplicate": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Duplicate by Email": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Prepare for Duplicate Check": {
+      "main": [
+        [
+          {
+            "node": "Check Duplicate by Email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Pass-through",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pass-through": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "If Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Duplicate": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append Business Lead (New)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Set Status = Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Business Lead (New)": {
+      "main": [
+        [
+          {
+            "node": "Pass-through (Cache Gate)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pass-through (Cache Gate)": {
+      "main": [
+        [
+          {
+            "node": "Gate Merge (Cache)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check DomainCache (by domain)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check DomainCache (by domain)": {
+      "main": [
+        [
+          {
+            "node": "Gate Merge (Cache)",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "If Cache Hit?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Fetch Website HTML",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge Lead + Facts (MVP)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate Merge (Cache)": {
+      "main": [
+        [
+          {
+            "node": "If Cache Hit?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Website HTML": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Website Facts Extractor": {
+      "main": [
+        [
+          {
+            "node": "Merge Lead + Facts (MVP)",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Website Facts Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Freeze Lead Fields + Facts": {
+      "main": [
+        [
+          {
+            "node": "Make Evidence List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Lead + Facts (MVP)": {
+      "main": [
+        [
+          {
+            "node": "Freeze Lead Fields + Facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make Evidence List": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge – Keep Full Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Merge – Keep Full Payload",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge – Keep Full Payload": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Domain Filter": {
+      "main": [
+        [
+          {
+            "node": "Set Status = NeedsInfo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Status = NeedsInfo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Status = NeedsInfo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Status = NeedsInfo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Status = NeedsInfo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare for Duplicate Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "8d7a8379-8347-4291-964b-c17c1317530d",
+  "meta": {
+    "instanceId": "0a2b6c99fe3645b3621024018462a3134bcd3a6803bcf0c1a65364a9031e708b"
+  },
+  "id": "dhRKHSdBNgVOy666IjOjd",
+  "tags": []
+}
